@@ -1,6 +1,6 @@
 <picture>
-	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kushanthakur/kushanthakur/output/github-contribution-grid-snake-dark.svg" />
-	<img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/kushanthakur/kushanthakur/output/github-contribution-grid-snake.svg" />
+	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kushanthakur/kushanthakur/output/jet-gatling.svg" />
+	<img alt="Jet Gatling contribution animation" src="https://raw.githubusercontent.com/kushanthakur/kushanthakur/output/jet-gatling-light.svg" />
 </picture>
 
 ## Hey, I’m Kushan 🙋🏻‍♂️

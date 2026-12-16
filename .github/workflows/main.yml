@@ -5,7 +5,7 @@ permissions:
 
 # cancel an in-flight run when a newer push/cron lands on the same ref
 concurrency:
-  group: snake-${{ github.ref }}
+  group: contrib-animation-${{ github.ref }}
   cancel-in-progress: true
 
 on:
@@ -27,17 +27,20 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - name: generate github-contribution-grid-snake.svg
-        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+      - name: checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          github_user_name: kushanthakur
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+          persist-credentials: false
+
+      # ubuntu-latest ships Node 20+, which generate.mjs needs (18+, no deps)
+      - name: generate jet-gatling.svg
+        run: node .github/jet-gatling/generate.mjs
         env:
+          OUT_DIR: dist
+          GITHUB_USER: kushanthakur
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: push github-contribution-grid-snake.svg to the output branch
+      - name: push jet-gatling.svg to the output branch
         uses: peaceiris/actions-gh-pages@4f9cc6602d3f66b9c108549d475ec49e8ef4d45e # v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

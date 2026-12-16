@@ -1,1 +1,5 @@
 CLAUDE.md
+# jet-gatling local outputs (CI regenerates the SVGs into dist/ → output branch)
+.github/jet-gatling/*.svg
+.github/jet-gatling/*.html
+dist/
